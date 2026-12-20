@@ -98,9 +98,9 @@ public class MainActivity extends Activity {
         String docId = DocumentsContract.getTreeDocumentId(treeUri);
         Uri folderUri = DocumentsContract.buildDocumentUri(treeUri.getAuthority(), docId);
 
-        Intent open = new Intent(Intent.ACTION_VIEW);
-        open.setDataAndType(folderUri, DocumentsContract.Document.MIME_TYPE_DIR);
-        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        Intent open = new Intent(this, OpenFolderActivity.class);
+        open.setAction(Intent.ACTION_VIEW);
+        open.setData(folderUri);
 
         String label = nameInput.getText().toString().trim();
         if (label.isEmpty()) {
